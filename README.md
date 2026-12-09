@@ -1,117 +1,55 @@
-# 📊 [Nome do Projeto]
+# Otimização de Rotas com Grafos e Dados Demográficos em SP
 
-![UNICAMP](https://img.shields.io/badge/Institui%C3%A7%C3%A3o-UNICAMP-red)
-![LigaDS](https://img.shields.io/badge/Liga-LigaDS-blue)
-![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)
-![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit)
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
-
-> **Resumo Executivo:** Escreva aqui em 2 ou 3 linhas qual problema de negócio ou pesquisa este projeto resolve, qual base de dados foi utilizada e qual o principal entregável (ex: modelo preditivo, dashboard interativo, análise de segmentação).
-
-🔗 **[Acesse o Dashboard Interativo (Live Demo)](#)** *(adicione o link do Streamlit Cloud quando publicar)*
+> **Responsável pelo projeto:** João Fernando  
+> **Tema:** Mobilidade Urbana, Análise Espacial e Teoria dos Grafos
 
 ---
 
-## 📌 Contexto e Objetivos
+## 📌 Sobre o Projeto
 
-Explique brevemente o cenário do problema e liste os objetivos principais do projeto:
+São Paulo e as grandes metrópoles brasileiras apresentam desafios diários de mobilidade[cite: 13]. Geralmente, os aplicativos de navegação calculam rotas baseando-se apenas na distância física ou no trânsito em tempo real[cite: 13]. 
 
-- **Objetivo 1:** Realizar a limpeza, tratamento e análise exploratória dos dados (EDA).
-- **Objetivo 2:** Identificar padrões e gerar insights acionáveis sobre [tema].
-- **Objetivo 3:** Construir e validar um modelo de Machine Learning / aplicação interativa.
+A proposta deste projeto é utilizar **dados demográficos e urbanos públicos** (como densidade populacional do Censo IBGE 2022, índices de segurança ou infraestrutura) aliados a dados de malha viária para enriquecer essa tomada de decisão. Ao modelar a rede viária como um grafo matemático, o sistema busca traçar rotas entre dois pontos que não sejam apenas as mais curtas, mas também as mais adequadas ao contexto socioespacial da região[cite: 13].
 
----
-
-## 🗂️ Estrutura do Repositório
-
-```text
-├── data/               # Bases de dados brutas e tratadas (.csv, .parquet)
-├── images/             # Gráficos e capturas de tela utilizados na documentação
-├── notebook/           # Jupyter Notebooks com a exploração e modelagem
-├── src/                # Scripts Python da aplicação (ex: app.py em Streamlit)
-├── .gitignore          # Arquivos ignorados pelo controle de versão
-├── requirements.txt    # Dependências e bibliotecas do projeto
-└── README.md           # Documentação principal do projeto
-```
+*Nota de desenvolvimento:* Na etapa inicial de prototipagem e validação espacial (Sprint 1), o recorte geográfico de testes foi estruturado utilizando a malha viária da região de Limeira - SP (entorno FCA/FT - Unicamp) antes da escalabilidade para a capital.
 
 ---
 
-## 🚀 Cronograma de Desenvolvimento (Sprints)
+## 🛠️ Ferramentas e Conceitos Abordados
 
-### 🔹 Sprint 1 — Entendimento do Problema e Análise Exploratória (EDA)
-- **Fonte dos Dados:** [Nome do Dataset e link]
-- **Principais etapas:** Tratamento de valores ausentes, análise de distribuições, correlações e levantamento de hipóteses.
-- **Notebook:** `notebook/01_exploracao_dados.ipynb`
-
-### 🔹 Sprint 2 — Modelagem e Avaliação
-- **Abordagem:** [Regressão / Classificação / Clusterização]
-- **Métricas avaliadas:** [Ex: RMSE, R², F1-Score, ROC-AUC]
-- **Resultado:** O modelo [Nome do Modelo] atingiu [valor da métrica], superando o baseline em [X%].
-
-### 🔹 Sprint 3 — Deploy e Visualização Interativa
-- **Ferramenta:** Streamlit (`src/app.py`)
-- **Funcionalidades:** Filtros dinâmicos, visualização de KPIs e simulação de previsões em tempo real.
+* **Linguagem:** Python[cite: 13]
+* **Principais Bibliotecas:** `osmnx`, `networkx`, `geopandas`, `pandas`, `osmium`, `folium`, `streamlit`, `matplotlib`[cite: 13, 14].
+* **Conceitos Chave:**
+  * **Teoria dos Grafos:** Nós representando cruzamentos e arestas representando vias[cite: 13].
+  * **Algoritmos de Roteamento:** Cálculo de caminhos mínimos ponderados (Dijkstra / A*)[cite: 13].
+  * **Geoprocessamento (GIS) e Feature Engineering Espacial:** Cruzamento de coordenadas geográficas com setores censitários/demográficos para geração de pesos customizados nas arestas[cite: 13].
 
 ---
 
-## 💡 Principais Insights e Resultados
+## 🚀 Roadmap e Sprints
 
-*(Substitua pelos gráficos salvos na pasta `images/` e destaque as descobertas mais relevantes)*
+### ✅ Sprint 1 (7 dias): Coleta, Exploração e Tratamento Espacial (EDA)
+* [x] Extração e recorte por *Bounding Box* (BBOX) da malha viária via `osmium` e `osmnx` (15.818 nós e 30.049 arestas mapeadas na área de validação).
+* [ ] Busca, limpeza e padronização da base de dados demográficos (IBGE Censo 2022 / GeoSampa)[cite: 13, 14].
+* [ ] Análise exploratória espacial (EDA) cruzando malha viária e malha censitária[cite: 13, 14].
+* [ ] Definição das regras de negócio para ponderação das vias[cite: 13, 14].
 
-![Exemplo de Gráfico](images/seu_grafico_aqui.png)
+### 🔄 Sprint 2 (20 dias): Construção do Grafo e Algoritmos de Roteamento
+* [ ] Modelagem da rede viária direcionada/ponderada no `NetworkX`[cite: 13].
+* [ ] Cálculo e atribuição de pesos às arestas combinando distância física e indicadores demográficos[cite: 13].
+* [ ] Implementação dos algoritmos de roteamento (Dijkstra) entre nós de origem e destino[cite: 13].
+* [ ] Testes preliminares e validação de rotas[cite: 13].
 
-- **Insight 1:** [Descreva uma descoberta clara apoiada pelos números].
-- **Insight 2:** [Descreva outra descoberta relevante].
+### ⏳ Sprint 3 (15 dias): Visualização, Refinamento e Entrega Final
+* [ ] Criação de mapas interativos com `Folium` e interface web com `Streamlit`[cite: 13, 14].
+* [ ] Análise comparativa de cenários: impacto do peso demográfico vs. menor distância física[cite: 13].
+* [ ] Documentação final e apresentação dos insights gerados[cite: 13].
 
 ---
 
-## ▶️ Como Executar Localmente (Passo a Passo)
+## ⚙️ Como Executar o Projeto
 
-> **Pré-requisitos:** Ter o [Python](https://www.python.org/downloads/) (marque *"Add python.exe to PATH"* na instalação) e o [Git](https://git-scm.com/downloads) instalados no computador.
-
-1. **Abra o terminal na pasta desejada:**
-   * No Windows, abra o Explorador de Arquivos, entre na pasta onde deseja salvar o projeto (ex: `Documentos`), clique na barra de endereço lá em cima, digite `cmd` e pressione **Enter**.
-
-2. **Baixe o projeto (clone) e entre na pasta dele:**
-   *(Execute um comando por vez, apertando **Enter** após cada linha)*
+1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/LigaDS-UNICAMP/[nome-do-repositorio].git
-   ```
-   ```bash
-   cd [nome-do-repositorio]
-   ```
-
-3. **Crie um ambiente virtual isolado (`venv`):**
-   ```bash
-   python -m venv venv
-   ```
-
-4. **Ative o ambiente virtual:**
-   * **No Windows (Prompt de Comando / CMD):**
-```bash
-venv\Scripts\activate
-```
-   * **No Linux / macOS:**
-```bash
-source venv/bin/activate
-```
-   *(Você saberá que funcionou quando aparecer `(venv)` no início da linha do terminal.)*
-
-5. **Instale as bibliotecas necessárias:**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-6. **Execute a aplicação interativa:**
-   ```bash
-   streamlit run src/app.py
-   ```
-   * Se o terminal pedir seu e-mail na primeira vez, basta apertar **Enter** em branco. O dashboard abrirá automaticamente no navegador (`http://localhost:8501`).
-
----
-
-## 👥 Equipe Responsável
-
-- **[Nome do Membro 1]** — *Project Owner / Modelagem* · [GitHub](https://github.com/)
-- **[Nome do Membro 2]** — *Análise Exploratória / Visualização* · [GitHub](https://github.com/)
-- **Liga de Ciência de Dados (UNICAMP)** — *Gestão & Revisão Técnica*
+   git clone [https://github.com/seu-usuario/otimizacao-rotas-grafos-sp.git](https://github.com/seu-usuario/otimizacao-rotas-grafos-sp.git)
+   cd otimizacao-rotas-grafos-sp

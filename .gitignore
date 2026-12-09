@@ -1,1 +1,13 @@
-
+# Dados pesados e arquivos temporários de geoprocessamento
+*.pbf
+*.osm
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.pkl
+*.graphml
+cache/
+.ipynb_checkpoints/
+__pycache__/

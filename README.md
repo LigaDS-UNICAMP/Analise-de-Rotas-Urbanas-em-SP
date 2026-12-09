@@ -1,4 +1,4 @@
-```markdown
+
 # Análise de Rotas Urbanas em SP com Grafos e Dados Demográficos
 
 > **Responsável pelo projeto:** João Fernando  
@@ -52,9 +52,7 @@ A proposta deste projeto é utilizar **dados demográficos e urbanos públicos**
 
 1. **Clone o repositório:**
    ```bash
-   git clone [https://github.com/Marcosmesticodev/Analise-de-Rotas-Urbanas-em-SP.git](https://github.com/Marcosmesticodev/Analise-de-Rotas-Urbanas-em-SP.git)
-   cd Analise-de-Rotas-Urbanas-em-SP
-
+  git clone https://github.com/Marcosmesticodev/Analise-de-Rotas-Urbanas-em-SP.git
 ```
 
 2. **Instale as dependências:**
@@ -77,6 +75,5 @@ Abra o arquivo `notebook/sprint1_eda_malha_viaria.ipynb` no Jupyter Notebook, VS
 * **Dados Demográficos:** [IBGE Censo 2022](https://censo2022.ibge.gov.br/) & [GeoSampa](http://geosampa.prefeitura.sp.gov.br/)
 * **Grafos:** [Documentação NetworkX](https://networkx.org/)
 
-```
 
 ```

@@ -51,15 +51,17 @@ A proposta deste projeto é utilizar **dados demográficos e urbanos públicos**
 ## ⚙️ Como Executar o Projeto
 
 1. **Clone o repositório:**
-   ```bash
-  git clone https://github.com/Marcosmesticodev/Analise-de-Rotas-Urbanas-em-SP.git
-```
+   `git clone https://github.com/Marcosmesticodev/Analise-de-Rotas-Urbanas-em-SP.git`
+   `cd Analise-de-Rotas-Urbanas-em-SP`
 
 2. **Instale as dependências:**
-```bash
-pip install -r requirements.txt
+   `pip install -r requirements.txt`
 
-```
+3. **Dados Brutos (OpenStreetMap):**
+   Devido ao tamanho do arquivo bruto da região Sudeste (`sudeste.osm.pbf`, ~803 MB), ele não está versionado neste repositório. Baixe o extrato pelo [Geofabrik](https://download.geofabrik.de/south-america/brazil/sudeste.html) e coloque-o na pasta `data/raw/` antes de rodar o recorte na Sprint 1.
+
+4. **Execute o Notebook de Exploração (Sprint 1):**
+   Abra o arquivo `notebook/sprint1_eda_malha_viaria.ipynb` no Jupyter Notebook, VS Code ou Google Colab e execute as células sequencialmente.
 
 
 3. **Dados Brutos (OpenStreetMap):**

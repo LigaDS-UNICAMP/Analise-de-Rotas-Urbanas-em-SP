@@ -26,11 +26,11 @@ if local:
             
             # Cria o mapa escuro e desenha a malha viária
             # Cria o mapa e desenha a malha viária
-m = folium.Map(location=centro, zoom_start=13, tiles="OpenStreetMap")
-folium.GeoJson(
-    edges[['geometry']],
-    style_function=lambda x: {'color': '#0055ff', 'weight': 1.5, 'opacity': 0.8}
-).add_to(m)
+            m = folium.Map(location=centro, zoom_start=13, tiles="OpenStreetMap")
+            folium.GeoJson(
+                edges[['geometry']],
+                style_function=lambda x: {'color': '#0055ff', 'weight': 1.5, 'opacity': 0.8}
+            ).add_to(m)
             
             # Exibe o mapa na tela do Streamlit
             st_folium(m, width=1100, height=600, returned_objects=[])
